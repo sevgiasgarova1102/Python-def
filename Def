@@ -1,0 +1,234 @@
+# 1.
+def square(n):
+    return n * n
+
+
+# 2.
+def greet(name):
+    return "Hello, " + name + "!"
+
+# 3. 
+def is_even(n):
+    return n % 2 == 0
+
+# 4.
+def list_sum(lst):
+    cem = 0
+    for num in lst:
+        cem += num
+    return cem
+
+
+# 5. reverse_string(s)
+def reverse_string(s):
+    return s[::-1]
+
+# 6.
+def count_vowels(s):
+    vowels = "aeiou"
+    count = 0
+    for ch in s.lower(): 
+        if ch in vowels:
+            count += 1
+            
+    return count
+
+# 7. 
+def find_max(lst):
+    if len(lst) == 0:
+        return None
+    
+    max_num = lst[0]
+    for num in lst:
+        if num > max_num:
+            max_num = num
+            
+    return max_num
+
+
+# 8. 
+def celsius_to_fahrenheit(c):
+    return c * 9/5 + 32
+ 
+# 9.
+def is_palindrome(s):
+    s = s.lower()
+    return s == s[::-1]
+
+# 10.
+def fizzbuzz(n):
+    if n % 3 == 0 and n % 5 == 0:
+        return "FizzBuzz"
+    elif n % 3 == 0:
+        return "Fizz"
+    elif n % 5 == 0:
+        return "Buzz"
+    else:
+        return str(n)
+
+# 11. 
+def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+
+# 12. 
+def flatten(lst):
+    result = []
+    
+    for i in lst:
+        if type(i) == list:
+            for j in i:
+                result.append(j)
+        else:
+            result.append(i)
+    
+    return result
+
+
+# 13.
+def word_freq(text):
+    words = text.lower().split()
+    freq = {}
+    
+    for word in words:
+        if word in freq:
+            freq[word] += 1
+        else:
+            freq[word] = 1
+            
+    return freq
+
+
+# 14. 
+
+def binary_search(lst, target):
+    l = 0
+    r = len(lst) - 1
+
+    while l <= r:
+        m = (l + r) // 2
+        if lst[m] == target:
+            return m
+        elif lst[m] < target:
+            l = m + 1
+        else:
+            r = m - 1        
+
+    return -1
+
+# 15.
+def caesar(text, shift):
+    res = ""
+    for c in text:
+        if c.isalpha():
+            if c.islower():
+                base = ord('a')
+            else:
+                base = ord('A')
+
+            res += chr((ord(c) - base + shift) % 26 + base)
+        else:
+            res += c
+
+    return res
+
+# 16. 
+def make_counter(start=0):
+    count = start
+    def counter():
+        nonlocal count
+        count += 1
+        return count
+    
+
+# 17. fib 
+def fib(n, memo={}):
+    if n in memo:
+        return memo[n]
+
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+    
+    memo[n] = fib(n-1) + fib(n-2)
+    return memo[n]
+
+
+# 18. 
+def group_by(lst, key_func):
+    result = {}
+    
+    for x in lst:
+        key = key_func(x)
+        
+        if key not in result:
+            result[key] = []
+        
+        result[key].append(x)
+    
+    return result
+
+
+# 19. timer
+import time
+def timer(func):
+    def wrapper():
+        start = time.time()
+        result = func()
+        
+        end = time.time()
+        print("Elapsed:", round(end - start, 2), "s")
+        
+        return result
+    
+    return wrapper
+
+
+# 20. 
+def digit_sum(n):
+    if n < 10:
+        return n
+    else:
+        return n % 10 + digit_sum(n // 10)
+
+# 21. 
+def pipeline(*funcs):
+    def run(x):
+        for f in funcs:
+            x = f(x)
+        return x
+    return run
+
+
+# 22. 
+def deep_flatten(lst):
+    res = []
+    
+    for i in lst:
+        if type(i) == list:
+            res += deep_flatten(i)
+        else:
+            res.append(i)
+    
+    return res
+
+
+# 24. 
+def curry(func):
+    def first(a):
+        def second(b):
+            return func(a, b)
+        return second
+    return first
+
+
+# 25.
+def compose(*funcs):
+    def run(x):
+        for f in reversed(funcs):
+            x = f(x)
+        return x
+    return run
